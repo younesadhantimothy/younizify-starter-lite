@@ -1,0 +1,39 @@
+# Render Blueprint: Dashboard > New > Blueprint, pick this repo.
+# Creates the app (API + admin in one Docker service), Postgres and Key Value (Redis).
+# Steps: README.md, "Deploy".
+services:
+  - type: web
+    name: younizify
+    runtime: docker
+    plan: starter # free spins down after 15 minutes idle
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_URL
+        sync: false # e.g. https://younizify.onrender.com or your custom domain
+      - key: DATABASE_URL
+        fromDatabase:
+          name: younizify-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: younizify-redis
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: MAIL_TRANSPORT
+        value: resend
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+
+  - type: keyvalue
+    name: younizify-redis
+    plan: starter # free loses data on restart, which drops queued jobs
+    ipAllowList: []
+    maxmemoryPolicy: noeviction # BullMQ needs this
+
+databases:
+  - name: younizify-db
+    plan: basic-256mb # free expires after 30 days

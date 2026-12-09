@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: younizify
+          POSTGRES_PASSWORD: younizify
+          POSTGRES_DB: younizify
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U younizify"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://younizify:younizify@localhost:5432/younizify?schema=public
+      JWT_ACCESS_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
+      NX_NO_CLOUD: 'true'
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:deploy
+      - run: pnpm typecheck
+      - run: pnpm nx run-many -t lint test build
+      - name: API feature tests (auth, tenancy, billing webhooks)
+        run: pnpm test:e2e
+      - name: Install Playwright's Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Admin smoke test
+        run: pnpm test:smoke
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            dist/playwright-report
+            dist/playwright-results
+          retention-days: 7
+
+  docker:
+    # Keeps the production image buildable; nothing is pushed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  lite:
+    # Builds the free Lite edition from this repo and checks it, so changes here can't silently break it.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: younizify
+          POSTGRES_PASSWORD: younizify
+          POSTGRES_DB: younizify
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U younizify"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://younizify:younizify@localhost:5432/younizify?schema=public
+      JWT_ACCESS_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
+      NX_NO_CLOUD: 'true'
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build Lite
+        run: node tools/lite/build.mjs
+      - name: Check Lite
+        working-directory: dist/lite
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm typecheck
+          pnpm nx run-many -t lint test build
+          pnpm test:e2e

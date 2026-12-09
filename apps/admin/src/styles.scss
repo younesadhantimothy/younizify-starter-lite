@@ -1,0 +1,114 @@
+@use '@angular/material' as mat;
+
+// Angular Material theme. Change the palette here to rebrand the admin.
+// The theme follows the system light/dark setting; ThemeService pins one by
+// adding .theme-light or .theme-dark to <html>.
+html {
+  color-scheme: light dark;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+html.theme-light {
+  color-scheme: light;
+}
+
+html.theme-dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--mat-sys-surface-container-low);
+  color: var(--mat-sys-on-surface);
+}
+
+.page {
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  h1 {
+    font: var(--mat-sys-headline-small);
+    margin: 0;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.error-text {
+  color: var(--mat-sys-error);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row-gap {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+mat-card + mat-card {
+  margin-top: 16px;
+}
+
+// Tables scroll sideways on narrow screens instead of being cut off.
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  table {
+    min-width: 100%;
+  }
+  // Long emails wrap instead of pushing the action buttons off screen.
+  td {
+    overflow-wrap: anywhere;
+  }
+  td.mat-mdc-cell:last-child button {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .page {
+    padding: 16px 12px;
+  }
+  // Secondary columns that are dropped on phones.
+  .hide-sm {
+    display: none;
+  }
+}

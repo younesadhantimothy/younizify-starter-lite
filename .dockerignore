@@ -1,0 +1,16 @@
+node_modules
+dist
+tmp
+storage
+.git
+.github
+.nx
+.angular
+.vscode
+.idea
+coverage
+.env
+.env.*
+!.env.example
+dump.rdb
+*.log
