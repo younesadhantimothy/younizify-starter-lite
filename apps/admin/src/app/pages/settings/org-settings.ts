@@ -66,8 +66,10 @@ export class OrgSettings {
     effect(() => {
       const orgId = this.org.orgId();
       if (!orgId) return;
+      this.form.reset({ name: '' }); // switching orgs starts from a clean form
       this.api.get(orgId).subscribe((o) => {
-        this.form.reset({ name: o.name });
+        // Don't overwrite a name the user started typing before the org loaded.
+        if (!this.form.dirty) this.form.reset({ name: o.name });
         this.slug.set(o.slug);
       });
     });
