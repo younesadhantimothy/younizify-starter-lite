@@ -1,6 +1,7 @@
 @use '@angular/material' as mat;
+@use 'theme';
 
-// Angular Material theme. Change the palette here to rebrand the admin.
+// Angular Material theme, built from the brand values in _theme.scss.
 // The theme follows the system light/dark setting; ThemeService pins one by
 // adding .theme-light or .theme-dark to <html>.
 html {
@@ -8,13 +9,27 @@ html {
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        primary: theme.$primary,
+        tertiary: theme.$tertiary,
       ),
-      typography: Roboto,
+      typography: theme.$font,
       density: 0,
     )
   );
+  @if length(theme.$colors) > 0 {
+    @include mat.theme-overrides(theme.$colors);
+  }
+  @if theme.$corner {
+    @include mat.theme-overrides(
+      (
+        corner-extra-small: theme.$corner,
+        corner-small: theme.$corner,
+        corner-medium: theme.$corner,
+        corner-large: theme.$corner,
+        corner-extra-large: theme.$corner,
+      )
+    );
+  }
 }
 
 html.theme-light {
@@ -32,7 +47,7 @@ body {
 
 body {
   margin: 0;
-  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  font-family: theme.$font, 'Helvetica Neue', sans-serif;
   background: var(--mat-sys-surface-container-low);
   color: var(--mat-sys-on-surface);
 }

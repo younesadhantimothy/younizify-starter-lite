@@ -9,7 +9,6 @@ const NO_RETRY = [
   '/api/auth/register',
   '/api/auth/refresh',
   '/api/auth/logout',
-  '/api/auth/2fa/verify',
 ];
 
 const withToken = (req: HttpRequest<unknown>, token: string | null) =>

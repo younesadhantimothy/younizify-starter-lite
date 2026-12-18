@@ -5,7 +5,7 @@ const eslintConfig = [
   ...nx.configs['flat/typescript'],
   ...nx.configs['flat/javascript'],
   {
-    ignores: ['**/dist', '**/out-tsc', '**/vitest.config.*.timestamp*', 'tools/lite/overlay'],
+    ignores: ['**/dist', '**/out-tsc', '**/vitest.config.*.timestamp*', 'tools/editions/*/overlay'],
   },
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],

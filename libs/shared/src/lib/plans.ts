@@ -8,7 +8,7 @@
  * below directly, so it needs no setup in its dashboard.
  */
 
-export const FEATURES = ['custom-branding', 'api-access', 'priority-support', 'audit-log'] as const;
+export const FEATURES = ['priority-support'] as const;
 export type Feature = (typeof FEATURES)[number];
 
 export type BillingInterval = 'month' | 'year';
@@ -55,7 +55,7 @@ export const PLANS: Record<PlanId, Plan> = {
     id: 'starter',
     name: 'Starter',
     description: 'For small teams getting started',
-    features: ['custom-branding'],
+    features: [],
     limits: { members: 10 },
     prices: { month: { usd: 1900, php: 99900 }, year: { usd: 19000, php: 999000 } },
     trialDays: 14,
@@ -64,7 +64,7 @@ export const PLANS: Record<PlanId, Plan> = {
     id: 'pro',
     name: 'Pro',
     description: 'For growing businesses',
-    features: ['custom-branding', 'api-access', 'priority-support', 'audit-log'],
+    features: ['priority-support'],
     limits: { members: null },
     prices: { month: { usd: 4900, php: 279900 }, year: { usd: 49000, php: 2799000 } },
     trialDays: 14,

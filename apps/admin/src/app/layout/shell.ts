@@ -11,6 +11,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import type { Permission } from '@younizify/shared';
 import { map } from 'rxjs';
+import { BRAND } from '../brand';
 import { AuthService } from '../core/auth/auth.service';
 import { ThemeService, type ThemeMode } from '../core/theme.service';
 import { OrgContext } from '../core/org/org-context.service';
@@ -46,7 +47,10 @@ interface NavItem {
         class="sidenav"
       >
         <div class="brand">
-          <span>Younizify</span>
+          @if (brand.logoUrl) {
+            <img class="brand-logo" [src]="brand.logoUrl" alt="" />
+          }
+          <span>{{ brand.name }}</span>
         </div>
 
         <div class="org-name-row">
@@ -157,6 +161,12 @@ interface NavItem {
       align-items: center;
       gap: 10px;
     }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
     .check {
       margin-left: 16px;
       margin-right: 0;
@@ -195,6 +205,7 @@ export class Shell {
   protected readonly auth = inject(AuthService);
   protected readonly org = inject(OrgContext);
   protected readonly theme = inject(ThemeService);
+  protected readonly brand = BRAND;
   protected readonly upgradeUrl = UPGRADE_URL;
 
   protected readonly themes: { mode: ThemeMode; label: string; icon: string }[] = [

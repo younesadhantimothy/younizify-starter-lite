@@ -1,0 +1,29 @@
+// ============================================================================
+// Your brand, in one place. Change the values below and the whole admin follows:
+// buttons, links, focus rings, chips, the selected nav item, light and dark mode.
+// The app name and logo live next door in app/brand.ts.
+// See the "Rebrand the admin" guide in the docs for examples.
+// ============================================================================
+@use '@angular/material' as mat;
+
+// 1. Palettes. Any Material palette works: $azure-palette, $blue-palette,
+//    $violet-palette, $green-palette, $orange-palette, $rose-palette, $red-palette,
+//    $magenta-palette, $cyan-palette, $chartreuse-palette, $spring-green-palette,
+//    $yellow-palette. For a palette made from your own hex colour, run
+//    `pnpm nx g @angular/material:theme-color` and point these at the result.
+$primary: mat.$azure-palette;
+$tertiary: mat.$blue-palette;
+
+// 2. Exact brand colours (optional). Leave empty to use the palettes as they are.
+//    light-dark(<light mode>, <dark mode>) sets each scheme separately. Example:
+//    $colors: (
+//      primary: light-dark(#0278c4, #03a2fc),
+//      on-primary: light-dark(#ffffff, #070c1a),
+//    );
+$colors: ();
+
+// 3. Typography. Also update the Google Fonts <link> in index.html if you change it.
+$font: Roboto;
+
+// 4. Corners (optional). null keeps Material's rounded defaults; 4px looks squarer.
+$corner: null;
