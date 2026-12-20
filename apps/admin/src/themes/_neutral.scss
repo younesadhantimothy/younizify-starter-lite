@@ -1,6 +1,9 @@
 // Neutral preset: plain Material 3 (azure and blue, Roboto, rounded corners).
-// Fits any product. This is the default; see ../_theme.scss to switch.
+// Fits any product. The default; listed in ../_theme.scss.
 @use '@angular/material' as mat;
+
+// Name shown in the Appearance menu.
+$label: 'Neutral' !default;
 
 $primary: mat.$azure-palette !default;
 $tertiary: mat.$blue-palette !default;

@@ -1,7 +1,10 @@
 // Younizify preset: the look of younizify.com. Cobalt primary, signal-orange
 // accent, deep ink surfaces in dark mode, Space Grotesk headings over Inter,
-// and square 2px corners. Switch it on in ../_theme.scss.
+// and square 2px corners. Listed in ../_theme.scss.
 @use '@angular/material' as mat;
+
+// Name shown in the Appearance menu.
+$label: 'Younizify' !default;
 
 $primary: mat.$azure-palette !default;
 $tertiary: mat.$orange-palette !default;

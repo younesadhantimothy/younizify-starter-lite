@@ -1,55 +1,83 @@
 @use 'sass:list';
+@use 'sass:map';
+@use 'sass:meta';
 @use '@angular/material' as mat;
 @use 'theme';
 
-// The preset's fonts. Set $font-url to false in _theme.scss to load them yourself.
-@if theme.$font-url {
-  @import url(#{theme.$font-url});
+// Every theme in _theme.scss is built in. The first is the default; the
+// others apply when <html data-preset="<id>"> is set by ThemeService.
+@each $id, $p in theme.$presets {
+  @if map.get($p, 'font-url') {
+    @import url(#{map.get($p, 'font-url')});
+  }
 }
 
-$heading-font: theme.$font;
-@if theme.$heading-font {
-  $heading-font: theme.$heading-font;
+$_labels: ();
+@each $id, $p in theme.$presets {
+  $_labels: list.append($_labels, '#{$id}:#{map.get($p, 'label')}', $separator: comma);
 }
 
-// Angular Material theme, built from the preset picked in _theme.scss.
-// The theme follows the system light/dark setting; ThemeService pins one by
-// adding .theme-light or .theme-dark to <html>.
-html {
-  color-scheme: light dark;
+@mixin _preset($p) {
+  $font: map.get($p, 'font');
+  $heading-font: map.get($p, 'heading-font') or $font;
+  $colors: map.get($p, 'colors');
+  $corner: map.get($p, 'corner');
+  $corner-full: map.get($p, 'corner-full');
+
   @include mat.theme(
     (
       color: (
-        primary: theme.$primary,
-        tertiary: theme.$tertiary,
+        primary: map.get($p, 'primary'),
+        tertiary: map.get($p, 'tertiary'),
       ),
       typography: (
-        plain-family: theme.$font,
+        plain-family: $font,
         brand-family: $heading-font,
       ),
       density: 0,
     )
   );
-  @if list.length(theme.$colors) > 0 {
-    @include mat.theme-overrides(theme.$colors);
+  @if $colors and list.length($colors) > 0 {
+    @include mat.theme-overrides($colors);
   }
-  @if theme.$corner {
+  @if $corner {
     @include mat.theme-overrides(
       (
-        corner-extra-small: theme.$corner,
-        corner-small: theme.$corner,
-        corner-medium: theme.$corner,
-        corner-large: theme.$corner,
-        corner-extra-large: theme.$corner,
+        corner-extra-small: $corner,
+        corner-small: $corner,
+        corner-medium: $corner,
+        corner-large: $corner,
+        corner-extra-large: $corner,
       )
     );
   }
-  @if theme.$corner-full {
+  @if $corner-full {
     @include mat.theme-overrides(
       (
-        corner-full: theme.$corner-full,
+        corner-full: $corner-full,
       )
     );
+  }
+  --yz-font: #{meta.inspect($font)}, 'Helvetica Neue', sans-serif;
+}
+
+// The theme follows the system light/dark setting; ThemeService pins one by
+// adding .theme-light or .theme-dark to <html>.
+html {
+  color-scheme: light dark;
+  // Read by ThemeService to list the themes in the Appearance menu.
+  --yz-presets: '#{$_labels}';
+}
+
+@each $id, $p in theme.$presets {
+  @if list.index(map.keys(theme.$presets), $id) == 1 {
+    html {
+      @include _preset($p);
+    }
+  } @else {
+    html[data-preset='#{$id}'] {
+      @include _preset($p);
+    }
   }
 }
 
@@ -68,7 +96,7 @@ body {
 
 body {
   margin: 0;
-  font-family: theme.$font, 'Helvetica Neue', sans-serif;
+  font-family: var(--yz-font);
   background: var(--mat-sys-surface-container-low);
   color: var(--mat-sys-on-surface);
 }

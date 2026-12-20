@@ -7,13 +7,12 @@ import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import type { Permission } from '@younizify/shared';
 import { map } from 'rxjs';
 import { BRAND } from '../brand';
+import { AppearanceMenu } from './appearance-menu';
 import { AuthService } from '../core/auth/auth.service';
-import { ThemeService, type ThemeMode } from '../core/theme.service';
 import { OrgContext } from '../core/org/org-context.service';
 import { UPGRADE_URL } from '../core/upgrade';
 
@@ -27,6 +26,7 @@ interface NavItem {
 @Component({
   selector: 'yz-shell',
   imports: [
+    AppearanceMenu,
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
@@ -36,7 +36,6 @@ interface NavItem {
     MatIconModule,
     MatButtonModule,
     MatMenuModule,
-    MatTooltipModule,
   ],
   template: `
     <mat-sidenav-container class="container">
@@ -89,25 +88,7 @@ interface NavItem {
             </button>
           }
           <span class="spacer"></span>
-          <button
-            mat-icon-button
-            [matMenuTriggerFor]="themeMenu"
-            matTooltip="Appearance"
-            aria-label="Appearance"
-          >
-            <mat-icon>{{ themeIcon() }}</mat-icon>
-          </button>
-          <mat-menu #themeMenu="matMenu">
-            @for (t of themes; track t.mode) {
-              <button mat-menu-item (click)="theme.set(t.mode)">
-                <mat-icon>{{ t.icon }}</mat-icon>
-                <span>{{ t.label }}</span>
-                @if (theme.mode() === t.mode) {
-                  <mat-icon class="check">check</mat-icon>
-                }
-              </button>
-            }
-          </mat-menu>
+          <yz-appearance-menu />
           <button mat-button [matMenuTriggerFor]="userMenu" class="user-button">
             <mat-icon>account_circle</mat-icon>
             {{ auth.user()?.name }}
@@ -164,12 +145,8 @@ interface NavItem {
     .brand-logo {
       width: 32px;
       height: 32px;
-      border-radius: 8px;
+      border-radius: var(--mat-sys-corner-small);
       object-fit: contain;
-    }
-    .check {
-      margin-left: 16px;
-      margin-right: 0;
     }
     .user-button {
       max-width: 220px;
@@ -204,18 +181,8 @@ interface NavItem {
 export class Shell {
   protected readonly auth = inject(AuthService);
   protected readonly org = inject(OrgContext);
-  protected readonly theme = inject(ThemeService);
   protected readonly brand = BRAND;
   protected readonly upgradeUrl = UPGRADE_URL;
-
-  protected readonly themes: { mode: ThemeMode; label: string; icon: string }[] = [
-    { mode: 'system', label: 'System', icon: 'brightness_auto' },
-    { mode: 'light', label: 'Light', icon: 'light_mode' },
-    { mode: 'dark', label: 'Dark', icon: 'dark_mode' },
-  ];
-  protected readonly themeIcon = computed(
-    () => this.themes.find((t) => t.mode === this.theme.mode())?.icon ?? 'brightness_auto',
-  );
 
   protected readonly isHandset = toSignal(
     inject(BreakpointObserver)

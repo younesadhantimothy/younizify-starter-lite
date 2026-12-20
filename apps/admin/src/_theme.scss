@@ -1,33 +1,37 @@
 // ============================================================================
-// Your brand, in one place. Pick a preset below and the whole admin follows:
-// buttons, links, focus rings, chips, the selected nav item, light and dark mode.
+// Your brand, in one place. Every theme listed below is built into the admin,
+// and people pick one from the Appearance menu (the palette icon in the top
+// bar). Each theme sets buttons, links, focus rings, chips, the selected nav
+// item, fonts and corners, in light and dark mode.
 // The app name and logo live next door in app/brand.ts.
 // See the "Rebrand the admin" guide in the docs for examples.
 // ============================================================================
+@use 'sass:meta';
 
-// 1. Pick a preset by changing this one line. Each preset is a short file in
-//    themes/ that you can read, copy and edit:
-//      'themes/neutral'    plain Material 3, fits any product (default)
-//      'themes/younizify'  cobalt and orange, square corners, Space Grotesk
-//    To make your own, copy one to themes/_my-brand.scss and point this at
-//    'themes/my-brand'.
-@forward 'themes/neutral';
+// 1. Load each theme file from themes/. Each one is short: read it, copy it,
+//    edit it. To tweak one without copying it, override single values:
+//
+//      @use 'themes/younizify' with ($corner: 8px, $heading-font: false);
+//
+@use 'themes/neutral';
+@use 'themes/younizify';
 
-// 2. Or keep a preset and change only a few values. Every value is optional,
-//    and anything you leave out keeps the preset's value:
-//
-//    @use '@angular/material' as mat;
-//    @forward 'themes/younizify' with (
-//      $tertiary: mat.$violet-palette,
-//      $corner: 8px,
-//    );
-//
-//    $primary, $tertiary  Material palettes, e.g. mat.$violet-palette
-//    $colors              exact hex per system colour, light-dark(<light>, <dark>);
-//                         () uses the palettes as they are
-//    $font                body font; $heading-font for headings (false = same)
-//    $font-url            stylesheet URL that loads the fonts (false = load them yourself)
-//    $corner              corner radius, e.g. 4px (false = Material's rounded defaults)
-//    $corner-full         radius of pill shapes such as buttons (false = round)
-//
-//    Use false, not null, to switch a value off: null keeps the preset's value.
+// 2. The themes in the Appearance menu, in order. The first one is the default.
+//    Remove a line to hide that theme. With only one left, the menu shows just
+//    light and dark. To add your own theme, copy themes/_neutral.scss to
+//    themes/_acme.scss, add `@use 'themes/acme';` above and a line here.
+$presets: (
+  neutral: meta.module-variables('neutral'),
+  younizify: meta.module-variables('younizify'),
+);
+
+// Values each theme file sets (all optional when overriding with `with ()`):
+//   $label               name in the Appearance menu
+//   $primary, $tertiary  Material palettes, e.g. mat.$violet-palette
+//   $colors              exact hex per system colour, light-dark(<light>, <dark>);
+//                        () uses the palettes as they are
+//   $font                body font; $heading-font for headings (false = same)
+//   $font-url            stylesheet URL that loads the fonts (false = load them yourself)
+//   $corner              corner radius, e.g. 4px (false = Material's rounded defaults)
+//   $corner-full         radius of pill shapes such as buttons (false = round)
+// Use false, not null, to switch a value off: null keeps the theme's value.
