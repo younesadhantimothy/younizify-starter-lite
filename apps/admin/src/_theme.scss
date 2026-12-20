@@ -1,29 +1,33 @@
 // ============================================================================
-// Your brand, in one place. Change the values below and the whole admin follows:
+// Your brand, in one place. Pick a preset below and the whole admin follows:
 // buttons, links, focus rings, chips, the selected nav item, light and dark mode.
 // The app name and logo live next door in app/brand.ts.
 // See the "Rebrand the admin" guide in the docs for examples.
 // ============================================================================
-@use '@angular/material' as mat;
 
-// 1. Palettes. Any Material palette works: $azure-palette, $blue-palette,
-//    $violet-palette, $green-palette, $orange-palette, $rose-palette, $red-palette,
-//    $magenta-palette, $cyan-palette, $chartreuse-palette, $spring-green-palette,
-//    $yellow-palette. For a palette made from your own hex colour, run
-//    `pnpm nx g @angular/material:theme-color` and point these at the result.
-$primary: mat.$azure-palette;
-$tertiary: mat.$blue-palette;
+// 1. Pick a preset by changing this one line. Each preset is a short file in
+//    themes/ that you can read, copy and edit:
+//      'themes/neutral'    plain Material 3, fits any product (default)
+//      'themes/younizify'  cobalt and orange, square corners, Space Grotesk
+//    To make your own, copy one to themes/_my-brand.scss and point this at
+//    'themes/my-brand'.
+@forward 'themes/neutral';
 
-// 2. Exact brand colours (optional). Leave empty to use the palettes as they are.
-//    light-dark(<light mode>, <dark mode>) sets each scheme separately. Example:
-//    $colors: (
-//      primary: light-dark(#0278c4, #03a2fc),
-//      on-primary: light-dark(#ffffff, #070c1a),
+// 2. Or keep a preset and change only a few values. Every value is optional,
+//    and anything you leave out keeps the preset's value:
+//
+//    @use '@angular/material' as mat;
+//    @forward 'themes/younizify' with (
+//      $tertiary: mat.$violet-palette,
+//      $corner: 8px,
 //    );
-$colors: ();
-
-// 3. Typography. Also update the Google Fonts <link> in index.html if you change it.
-$font: Roboto;
-
-// 4. Corners (optional). null keeps Material's rounded defaults; 4px looks squarer.
-$corner: null;
+//
+//    $primary, $tertiary  Material palettes, e.g. mat.$violet-palette
+//    $colors              exact hex per system colour, light-dark(<light>, <dark>);
+//                         () uses the palettes as they are
+//    $font                body font; $heading-font for headings (false = same)
+//    $font-url            stylesheet URL that loads the fonts (false = load them yourself)
+//    $corner              corner radius, e.g. 4px (false = Material's rounded defaults)
+//    $corner-full         radius of pill shapes such as buttons (false = round)
+//
+//    Use false, not null, to switch a value off: null keeps the preset's value.

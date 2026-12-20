@@ -1,7 +1,18 @@
+@use 'sass:list';
 @use '@angular/material' as mat;
 @use 'theme';
 
-// Angular Material theme, built from the brand values in _theme.scss.
+// The preset's fonts. Set $font-url to false in _theme.scss to load them yourself.
+@if theme.$font-url {
+  @import url(#{theme.$font-url});
+}
+
+$heading-font: theme.$font;
+@if theme.$heading-font {
+  $heading-font: theme.$heading-font;
+}
+
+// Angular Material theme, built from the preset picked in _theme.scss.
 // The theme follows the system light/dark setting; ThemeService pins one by
 // adding .theme-light or .theme-dark to <html>.
 html {
@@ -12,11 +23,14 @@ html {
         primary: theme.$primary,
         tertiary: theme.$tertiary,
       ),
-      typography: theme.$font,
+      typography: (
+        plain-family: theme.$font,
+        brand-family: $heading-font,
+      ),
       density: 0,
     )
   );
-  @if length(theme.$colors) > 0 {
+  @if list.length(theme.$colors) > 0 {
     @include mat.theme-overrides(theme.$colors);
   }
   @if theme.$corner {
@@ -27,6 +41,13 @@ html {
         corner-medium: theme.$corner,
         corner-large: theme.$corner,
         corner-extra-large: theme.$corner,
+      )
+    );
+  }
+  @if theme.$corner-full {
+    @include mat.theme-overrides(
+      (
+        corner-full: theme.$corner-full,
       )
     );
   }

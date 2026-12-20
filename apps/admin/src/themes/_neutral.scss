@@ -1,0 +1,12 @@
+// Neutral preset: plain Material 3 (azure and blue, Roboto, rounded corners).
+// Fits any product. This is the default; see ../_theme.scss to switch.
+@use '@angular/material' as mat;
+
+$primary: mat.$azure-palette !default;
+$tertiary: mat.$blue-palette !default;
+$colors: () !default;
+$font: Roboto !default;
+$heading-font: false !default; // false = same as $font
+$font-url: 'https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap' !default;
+$corner: false !default; // false = Material's rounded defaults
+$corner-full: false !default; // pill shapes (buttons, nav items); false = keep them round

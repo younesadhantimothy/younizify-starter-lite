@@ -1,0 +1,37 @@
+// Younizify preset: the look of younizify.com. Cobalt primary, signal-orange
+// accent, deep ink surfaces in dark mode, Space Grotesk headings over Inter,
+// and square 2px corners. Switch it on in ../_theme.scss.
+@use '@angular/material' as mat;
+
+$primary: mat.$azure-palette !default;
+$tertiary: mat.$orange-palette !default;
+
+// light-dark(<light mode>, <dark mode>)
+$colors: (
+  primary: light-dark(#0278c4, #03a2fc),
+  on-primary: light-dark(#ffffff, #070c1a),
+  primary-container: light-dark(#d6ecfb, #0a2a4a),
+  on-primary-container: light-dark(#03243d, #cfe9fe),
+  tertiary: light-dark(#e4531a, #ff6a2b),
+  on-tertiary: light-dark(#ffffff, #070c1a),
+  secondary-container: light-dark(#e3f1fc, #0f2a47),
+  on-secondary-container: light-dark(#03243d, #cfe9fe),
+  background: light-dark(#f4f6fb, #070c1a),
+  on-background: light-dark(#070c1a, #e8eefc),
+  surface: light-dark(#ffffff, #070c1a),
+  surface-container-lowest: light-dark(#ffffff, #050914),
+  surface-container-low: light-dark(#f4f6fb, #070c1a),
+  surface-container: light-dark(#eef1f8, #0b1226),
+  surface-container-high: light-dark(#e8ecf5, #0c1429),
+  surface-container-highest: light-dark(#e2e7f2, #111b35),
+  on-surface: light-dark(#070c1a, #e8eefc),
+  on-surface-variant: light-dark(#4a5677, #8a97b8),
+  outline: light-dark(#8a97b8, #4a5677),
+  outline-variant: light-dark(#d5dbe8, #1c2747),
+) !default;
+
+$font: Inter !default;
+$heading-font: 'Space Grotesk' !default;
+$font-url: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap' !default;
+$corner: 2px !default;
+$corner-full: 2px !default; // pill shapes (buttons, nav items); false = keep them round
